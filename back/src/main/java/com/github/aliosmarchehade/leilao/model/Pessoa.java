@@ -55,11 +55,18 @@ public class Pessoa implements UserDetails{
     }
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-   
-        return pessoaPerfil.stream().map(user -> new SimpleGrantedAuthority
-        (user.getPerfil().getNome())).collect(Collectors.toList());
-    }
+public Collection<? extends GrantedAuthority> getAuthorities() {
+
+    Collection<? extends GrantedAuthority> autoridades =
+            pessoaPerfil.stream()
+                .map(user -> new SimpleGrantedAuthority(
+                    user.getPerfil().getNome()))
+                .collect(Collectors.toList());
+
+    System.out.println("AUTORIDADES DO USUARIO: " + autoridades);
+
+    return autoridades;
+}
 
     @Override
     public String getPassword() {

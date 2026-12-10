@@ -53,7 +53,10 @@ const LeilaoDetalhes = () => {
     const carregar = async () => {
       try {
         const resp = await Api.get(`/bids/auction/${id}`);
-        setBids(resp.data);
+
+const dados = resp.data.content ?? resp.data;
+
+setBids(Array.isArray(dados) ? dados : []);
       } catch (e) {
         console.error("Erro ao carregar lances", e);
       }

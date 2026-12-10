@@ -15,7 +15,7 @@ const Leiloes = () => {
   const [pagina, setPagina] = useState(0);
   const [totalPaginas, setTotalPaginas] = useState(0);
   const [totalElementos, setTotalElementos] = useState(0);
-  const tamanhoPagina = 4
+  const tamanhoPagina = 6
 
   const navigate = useNavigate();
 

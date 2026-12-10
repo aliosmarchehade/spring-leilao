@@ -79,15 +79,15 @@ public class ConfiguracaoSeguranca {
                 .requestMatchers("/leilao", "/leilao/**").hasAuthority("ADMIN")
 
                 // Lances: usuário autenticado pode consultar e criar
-                .requestMatchers(HttpMethod.GET, "/lance", "/lance/**").authenticated()
-                .requestMatchers(HttpMethod.POST, "/lance", "/lance/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/lance", "/lance/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/lance", "/lance/**").permitAll()
 
                 // Alterar e excluir lances: somente ADMIN
                 .requestMatchers(HttpMethod.PUT, "/lance", "/lance/**").hasAuthority("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/lance", "/lance/**").hasAuthority("ADMIN")
 
                 // Logs: somente ADMIN
-                .requestMatchers("/logs", "/logs/**").hasAuthority("ADMIN")
+                .requestMatchers("/logs", "/logs/**").authenticated()
 
                 // WebSocket: handshake permitido
                 .requestMatchers("/ws/**").permitAll()

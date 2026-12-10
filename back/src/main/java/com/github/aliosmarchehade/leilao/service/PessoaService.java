@@ -10,11 +10,14 @@ import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.thymeleaf.context.Context;
 
 import com.github.aliosmarchehade.leilao.exception.NaoEncontradoExcecao;
@@ -72,19 +75,40 @@ public Pessoa inserir(Pessoa pessoa){
 
     }
 
-    public Pessoa alterar(Pessoa pessoa){
-        Pessoa pessoaBanco = buscarPorId(pessoa.getId());
-        
-        pessoa.setNome(pessoa.getNome());
-        pessoa.setEmail(pessoa.getEmail());
+    public Pessoa alterar(Pessoa pessoa) {
 
+        Pessoa pessoaBanco = buscarPorId(pessoa.getId());
+    
+        Pessoa usuarioAutenticado = getUsuarioAutenticado();
+    
+        if (!isAdmin() &&
+                !pessoaBanco.getId().equals(usuarioAutenticado.getId())) {
+            throw new RuntimeException(
+                    "Você não tem permissão para alterar esta pessoa");
+        }
+    
+        pessoaBanco.setNome(pessoa.getNome());
+        pessoaBanco.setEmail(pessoa.getEmail());
+    
         return pessoaRepository.save(pessoaBanco);
     }
 
-    public void deletar(Long id){
+    public void deletar(Long id) {
+
+        if (!isAdmin()) {
+            throw new RuntimeException(
+                    "Somente administradores podem excluir pessoas");
+        }
+    
         Pessoa pessoaBanco = buscarPorId(id);
+    
         pessoaRepository.delete(pessoaBanco);
     }
+
+    // public void deletar(Long id){
+    //     Pessoa pessoaBanco = buscarPorId(id);
+    //     pessoaRepository.delete(pessoaBanco);
+    // }
 
     public Pessoa buscarPorId(Long id){
         return pessoaRepository.findById(id)
@@ -138,5 +162,25 @@ public Pessoa inserir(Pessoa pessoa){
         pessoa.setValidadeCodigoValidacao(null);
         pessoaRepository.save(pessoa);
     }
+    private boolean isAdmin() {
+    Authentication autenticacao =
+            SecurityContextHolder.getContext().getAuthentication();
+
+    return autenticacao != null &&
+            autenticacao.getAuthorities().stream()
+                    .anyMatch(a -> a.getAuthority().equals("ADMIN"));
+}
+
+private Pessoa getUsuarioAutenticado() {
+    Authentication autenticacao =
+            SecurityContextHolder.getContext().getAuthentication();
+
+    if (autenticacao == null || !autenticacao.isAuthenticated()) {
+        throw new RuntimeException("Usuário não autenticado");
+    }
+
+    return pessoaRepository.findByEmail(autenticacao.getName())
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+}
 }
 

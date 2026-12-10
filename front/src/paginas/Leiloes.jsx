@@ -1,3 +1,4 @@
+
 import whats from "../assets/whatsapp.jpg";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -9,12 +10,17 @@ const Leiloes = () => {
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("Todos");
   const [ordenacao, setOrdenacao] = useState("padrao");
+
+  // Estados da paginação
+  const [pagina, setPagina] = useState(0);
+  const [totalPaginas, setTotalPaginas] = useState(0);
+  const [totalElementos, setTotalElementos] = useState(0);
+  const tamanhoPagina = 4
+
   const navigate = useNavigate();
 
-  // Recupera usuário logado
   const usuario = JSON.parse(localStorage.getItem("usuario"));
 
-  // Função para direcionar corretamente para conta
   const handleAcessarConta = () => {
     if (!usuario) {
       navigate("/login");
@@ -28,15 +34,22 @@ const Leiloes = () => {
     }
   };
 
+  // Buscar leilões sempre que mudar de página
   useEffect(() => {
     api
-      .get("/leilao?page=0&size=50")
-      .then((response) => setLeiloes(response.data.content || []))
+      .get(`/leilao?page=${pagina}&size=${tamanhoPagina}`)
+      .then((response) => {
+        setLeiloes(response.data.content || []);
+        setTotalPaginas(response.data.totalPages || 0);
+        setTotalElementos(response.data.totalElements || 0);
+      })
       .catch((error) => {
         console.error("Erro ao buscar leilões:", error);
         setLeiloes([]);
       });
+  }, [pagina]);
 
+  useEffect(() => {
     api
       .get("/categoria?size=100")
       .then((res) => setCategorias(res.data.content || []))
@@ -49,15 +62,31 @@ const Leiloes = () => {
   ];
 
   const leiloesFiltrados = leiloes
-    .filter((l) => l.title?.toLowerCase().includes(busca.toLowerCase()))
+    .filter((l) =>
+      l.title?.toLowerCase().includes(busca.toLowerCase())
+    )
     .filter((l) =>
       categoria === "Todos" ? true : l.category?.nome === categoria
     )
     .sort((a, b) => {
-      if (ordenacao === "data")
+      if (ordenacao === "data") {
         return new Date(a.endDateTime) - new Date(b.endDateTime);
+      }
       return 0;
     });
+
+  // Navegação da paginação
+  const paginaAnterior = () => {
+    if (pagina > 0) {
+      setPagina(pagina - 1);
+    }
+  };
+
+  const proximaPagina = () => {
+    if (pagina < totalPaginas - 1) {
+      setPagina(pagina + 1);
+    }
+  };
 
   return (
     <div className="leiloes-container">
@@ -79,12 +108,18 @@ const Leiloes = () => {
           type="text"
           placeholder="Buscar leilão..."
           value={busca}
-          onChange={(e) => setBusca(e.target.value)}
+          onChange={(e) => {
+            setBusca(e.target.value);
+            setPagina(0);
+          }}
         />
 
         <select
           value={categoria}
-          onChange={(e) => setCategoria(e.target.value)}
+          onChange={(e) => {
+            setCategoria(e.target.value);
+            setPagina(0);
+          }}
         >
           {todasCategorias.map((cat) => (
             <option key={cat.id} value={cat.id}>
@@ -95,7 +130,10 @@ const Leiloes = () => {
 
         <select
           value={ordenacao}
-          onChange={(e) => setOrdenacao(e.target.value)}
+          onChange={(e) => {
+            setOrdenacao(e.target.value);
+            setPagina(0);
+          }}
         >
           <option value="padrao">Ordenar por</option>
           <option value="data">Encerra antes</option>
@@ -105,25 +143,31 @@ const Leiloes = () => {
       {/* Lista de Leilões */}
       <div className="leiloes-lista">
         {leiloesFiltrados.length === 0 ? (
-          <p className="sem-resultados">Nenhum leilão encontrado 🚧</p>
+          <p className="sem-resultados">
+            Nenhum leilão encontrado 🚧
+          </p>
         ) : (
           leiloesFiltrados.map((l) => (
             <div key={l.id} className="leilao-card">
               <img
                 src={
-                  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&w=600"
+                  l.imagemUrl
+                    ? `http://localhost:8080${l.imagemUrl}`
+                    : "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&w=600"
                 }
-                alt="Imagem do leilão"
+                alt={l.title}
               />
 
               <h2>{l.title}</h2>
               <p>Categoria: {l.category?.nome || "Não informada"}</p>
+
               <p>
                 Início:{" "}
                 {l.startDateTime
                   ? new Date(l.startDateTime).toLocaleString("pt-BR")
                   : "-"}
               </p>
+
               <p>
                 Fim:{" "}
                 {l.endDateTime
@@ -135,12 +179,39 @@ const Leiloes = () => {
               <p>Status: {l.status}</p>
 
               <button onClick={() => navigate(`/leilao/${l.id}`)}>
-              Ver Detalhes
-            </button>
+                Ver Detalhes
+              </button>
             </div>
           ))
         )}
       </div>
+
+      {/* PAGINAÇÃO */}
+      {totalPaginas > 1 && (
+        <div className="paginacao">
+          <button
+            onClick={paginaAnterior}
+            disabled={pagina === 0}
+          >
+            Anterior
+          </button>
+
+          <span>
+            Página {pagina + 1} de {totalPaginas}
+          </span>
+
+          <button
+            onClick={proximaPagina}
+            disabled={pagina >= totalPaginas - 1}
+          >
+            Próxima
+          </button>
+        </div>
+      )}
+
+      <p className="total-leiloes">
+        Total de leilões: {totalElementos}
+      </p>
 
       <a
         href="https://wa.me/5544998705279"

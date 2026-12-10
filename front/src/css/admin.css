@@ -60,13 +60,77 @@
 }
 
 /* ===== RESPONSIVIDADE ===== */
+
 @media (max-width: 768px) {
+
+  .admin-container {
+    min-height: 100vh;
+    width: 100%;
+  }
+
   .admin-content {
+    width: calc(100% - 2rem);
     margin: 1rem;
-    padding: 1rem;
+    padding: 1.2rem;
+    border-radius: 10px;
+    box-sizing: border-box;
+  }
+
+  .botaovoltar button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .admin-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
   }
 
   .chart-card {
+    width: 100%;
     height: 300px;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .no-chart-data {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+  }
+}
+
+
+/* ===== CELULARES PEQUENOS ===== */
+
+@media (max-width: 480px) {
+
+  .admin-content {
+    width: calc(100% - 1rem);
+    margin: 0.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .botaovoltar button {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .admin-content h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .chart-card {
+    height: 250px;
+    padding: 0.7rem;
+    border-radius: 10px;
+  }
+
+  .no-chart-data {
+    font-size: 0.9rem;
   }
 }

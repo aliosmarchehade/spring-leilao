@@ -1,9 +1,11 @@
+
 package com.github.aliosmarchehade.leilao.security;
 
 import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -35,7 +37,8 @@ public class ConfiguracaoSeguranca {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
@@ -47,27 +50,53 @@ public class ConfiguracaoSeguranca {
             .authorizeHttpRequests(authorize -> authorize
 
                 // Rotas públicas
-                .requestMatchers("/autenticacao/**").permitAll()
-                .requestMatchers("/categoria/**").permitAll()
-                .requestMatchers("/perfil").permitAll()
-                .requestMatchers("/pessoa").permitAll()
-                .requestMatchers("/pessoa/recuperar-senha").permitAll()
-                .requestMatchers("/pessoa/alterar-senha-codigo").permitAll()
-                .requestMatchers("/leilao/public").permitAll()
-                .requestMatchers("/lance**").permitAll()
-                .requestMatchers("/logs/**").permitAll()
-                .requestMatchers("/leilao/**").permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers("/autenticacao/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/pessoa").permitAll()
+                .requestMatchers(HttpMethod.POST,
+                        "/pessoa/recuperar-senha",
+                        "/pessoa/alterar-senha-codigo").permitAll()
+
+                // Consulta pública de categorias
+                .requestMatchers(HttpMethod.GET, "/categoria").permitAll()
+
+                // Consulta pública de leilões
+                .requestMatchers(HttpMethod.GET, "/leilao", "/leilao/**").permitAll()
+
+                // Imagens públicas
+                .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
+
+                // Categorias: somente ADMIN pode cadastrar, alterar ou excluir
+                .requestMatchers("/categoria", "/categoria/**").hasAuthority("ADMIN")
+
+                // Perfis: somente ADMIN
+                .requestMatchers("/perfil", "/perfil/**").hasAuthority("ADMIN")
+
+                // Pessoas: somente ADMIN pode consultar, alterar e excluir
+                .requestMatchers("/pessoa", "/pessoa/**").hasAuthority("ADMIN")
+
+                // Leilões: somente ADMIN pode cadastrar, alterar e excluir
+                .requestMatchers("/leilao", "/leilao/**").hasAuthority("ADMIN")
+
+                // Lances: usuário autenticado pode consultar e criar
+                .requestMatchers(HttpMethod.GET, "/lance", "/lance/**").authenticated()
+                .requestMatchers(HttpMethod.POST, "/lance", "/lance/**").authenticated()
+
+                // Alterar e excluir lances: somente ADMIN
+                .requestMatchers(HttpMethod.PUT, "/lance", "/lance/**").hasAuthority("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/lance", "/lance/**").hasAuthority("ADMIN")
+
+                // Logs: somente ADMIN
+                .requestMatchers("/logs", "/logs/**").hasAuthority("ADMIN")
+
+                // WebSocket: handshake permitido
                 .requestMatchers("/ws/**").permitAll()
 
-                // ✅ Libera visualização pública dos leilões
-                .requestMatchers("/leiloes/**").permitAll()
-
-                
-
-                // Tudo o mais exige login
+                // Demais rotas exigem autenticação
                 .anyRequest().authenticated()
             )
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
@@ -77,10 +106,10 @@ public class ConfiguracaoSeguranca {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // 🔓 Ajusta para aceitar o front local
         configuration.setAllowedOrigins(List.of("http://localhost:3000"));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("*")); // aceita qualquer header
+        configuration.setAllowedMethods(List.of(
+                "GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

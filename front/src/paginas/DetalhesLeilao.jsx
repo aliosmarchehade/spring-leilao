@@ -20,9 +20,8 @@ const LeilaoDetalhes = () => {
   const stompClient = useRef(null);
 
   // =============================
-  // 🔥 Conectar ao WebSocket
-  // =============================
-  useEffect(() => {
+  // Conecta no WebSocket
+    useEffect(() => {
     const socket = new SockJS("http://localhost:8080/ws");
     const client = new Client({
       webSocketFactory: () => socket,
@@ -32,6 +31,7 @@ const LeilaoDetalhes = () => {
     client.onConnect = () => {
       console.log("Conectado ao WebSocket!");
 
+      //inscreve os clientes para visualizar o lance
       client.subscribe(`/topic/auction/${id}`, (message) => {
         const novoLance = JSON.parse(message.body);
         setBids((prev) => [novoLance, ...prev]); // adiciona no topo
@@ -133,10 +133,14 @@ const LeilaoDetalhes = () => {
       <button onClick={() => navigate(-1)} className="voltar-btn">← Voltar</button>
 
       <img
-        className="detalhes-imagem"
-        src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&w=900"
-        alt="Imagem do leilão"
-      />
+  className="detalhes-imagem"
+  src={
+    leilao.imagemUrl
+      ? `http://localhost:8080${leilao.imagemUrl}`
+      : "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&w=900"
+  }
+  alt={leilao.title}
+/>
 
       <h1>{leilao.title}</h1>
 

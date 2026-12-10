@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Input } from "../components/Input";
 import { useNavigate } from "react-router-dom";
-import marteloLeilao from "../assets/leilao-martelo.png";
 import carroLeilao from "../assets/carro.png";
 import AutenticacaoService from "../services/AutenticacaoService";
 
@@ -46,7 +45,7 @@ const Login = () => {
         <img src={carroLeilao} alt="Martelo de Leilão" className="login-image" />
       </div>
       <div className="login-box">
-        <h1 className="login-title">Leilão Online de Carros</h1>
+        <h1 className="login-title">Leilão Online</h1>
         {error && <p className="error">{error}</p>}
         <form onSubmit={handleSubmit}>
           <Input

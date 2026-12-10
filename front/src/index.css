@@ -462,13 +462,13 @@ body {
   font-weight: 900;
   text-align: center;
   margin: 0 auto; /* garante centralização mesmo com o botão ao lado */
-  background: linear-gradient(90deg, #ff0080, #f700ff, #ffff00, #00ff88);
+  background: linear-gradient(90deg, #ffffff, #ffffff, #ffffff, #ffffff); 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-transform: uppercase;
   letter-spacing: 8px;
-  text-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.705);
 }
 
 /* botão fixo na direita do header */
@@ -572,20 +572,304 @@ body {
   display: flex;
 }
 
-/* Ajuste mobile */
-@media (max-width: 768px) {
-  .dropdown {
-    position: static;
-    transform: none;
-    width: 100%;
-    margin-top: 15px;
+/* =====================================================
+   RESPONSIVIDADE - NÃO ALTERA O VISUAL DESKTOP
+   ===================================================== */
+
+/* ---------- TABLETS E TELAS MÉDIAS ---------- */
+@media (max-width: 1100px) {
+
+  /* LOGIN */
+  .login-container {
+    padding: 30px;
+    gap: 20px;
   }
-  
-  .dropdown-content {
-    position: static;
-    width: 100%;
-    margin-top: 5px;
-    flex-direction: column;
+
+  .login-image-wrapper {
+    max-width: 50%;
+  }
+
+  .login-box {
+    max-width: 430px;
+  }
+
+  /* DASHBOARD */
+  .leiloes-container {
+    padding: 0 60px 40px;
+  }
+
+  .leiloes-header {
+    padding: 25px 0 10px;
+  }
+
+  /* Remove o posicionamento exagerado do dropdown */
+  .dropdown {
+    right: 0;
+  }
+
+  .leiloes-lista {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
   }
 }
 
+
+/* ---------- CELULARES E TABLETS PEQUENOS ---------- */
+@media (max-width: 768px) {
+
+  /* ================= LOGIN ================= */
+
+  .login-container {
+    min-height: 100vh;
+    padding: 25px 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Esconde apenas a imagem no mobile para manter o login limpo */
+  .login-image-wrapper {
+    display: none;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 470px;
+    height: auto;
+    min-height: 430px;
+    padding: 30px;
+  }
+
+  .recuperar-box {
+    min-height: auto;
+    height: auto;
+  }
+
+  .button-group {
+    gap: 15px;
+  }
+
+  .login-button,
+  .cadastro-button {
+    width: 100%;
+  }
+
+
+  /* ================= DASHBOARD ================= */
+
+  .leiloes-container {
+    padding: 0 25px 40px;
+  }
+
+  .leiloes-header {
+    padding: 25px 0 15px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .leiloes-header h1 {
+    font-size: 2rem;
+    letter-spacing: 4px;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  /* Dropdown volta para o fluxo normal */
+  .dropdown {
+    position: static;
+    transform: none;
+    width: auto;
+    margin: 0;
+  }
+
+  .dropdown .logout-button {
+    transform: none;
+    width: auto;
+    margin: 0;
+  }
+
+  .dropdown .logout-button:hover {
+    transform: scale(1.03);
+  }
+
+  .dropdown-content {
+    right: 50%;
+    transform: translateX(50%);
+    min-width: 180px;
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .filtros input,
+  .filtros select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .leiloes-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .leilao-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .leilao-card p {
+    font-size: 0.85rem;
+  }
+
+  .whatsapp-button {
+    bottom: 15px;
+    right: 15px;
+    padding: 10px;
+  }
+
+  .whatsapp-button img {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+
+/* ---------- CELULARES ---------- */
+@media (max-width: 600px) {
+
+  .leiloes-container {
+    padding: 0 15px 30px;
+  }
+
+  .leiloes-header {
+    padding-top: 20px;
+  }
+
+  .leiloes-header h1 {
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+  }
+
+  /* Cards em uma coluna somente no celular */
+  .leiloes-lista {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .leilao-card img {
+    height: 190px;
+  }
+
+  .leilao-card h2 {
+    font-size: 1.2rem;
+  }
+
+  .leilao-card p {
+    font-size: 0.95rem;
+  }
+
+  .leilao-card button {
+    padding: 12px;
+  }
+
+  .sem-resultados {
+    font-size: 1rem;
+  }
+
+
+  /* LOGIN */
+  .login-container {
+    padding: 20px 15px;
+  }
+
+  .login-box {
+    padding: 25px 20px;
+  }
+
+  .login-title,
+  .login-title2 {
+    font-size: 25px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .login-button,
+  .cadastro-button {
+    width: 100%;
+  }
+}
+
+
+/* ---------- CELULARES MUITO PEQUENOS ---------- */
+@media (max-width: 380px) {
+
+  .leiloes-header h1 {
+    font-size: 1.45rem;
+    letter-spacing: 1px;
+  }
+
+  .leiloes-container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .login-box {
+    padding: 20px 15px;
+  }
+
+  .login-title,
+  .login-title2 {
+    font-size: 22px;
+  }
+}
+
+/* PAGINAÇÃO DOS LEILÕES */
+
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 35px auto 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.paginacao button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff0080, #ff8c00);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.paginacao button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+}
+
+.paginacao button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginacao span {
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.total-leiloes {
+  text-align: center;
+  color: #b8b8d1;
+  margin: 15px 0 30px;
+  position: relative;
+  z-index: 2;
+}

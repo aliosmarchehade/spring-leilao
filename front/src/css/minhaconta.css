@@ -158,3 +158,169 @@
 .logs-list::-webkit-scrollbar-thumb:hover {
   background-color: #aaa;
 }
+
+/* =====================================================
+   RESPONSIVIDADE - MINHA CONTA
+   Mantém o visual original no desktop
+   ===================================================== */
+
+/* ---------- TABLETS ---------- */
+@media (max-width: 768px) {
+
+  .minha-conta-page {
+    padding: 80px 25px 30px;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .minha-conta-container {
+    width: 100%;
+    max-width: 650px;
+    padding: 1.8rem;
+    box-sizing: border-box;
+  }
+
+  .minha-conta-container h1 {
+    font-size: 1.8rem;
+  }
+
+  .usuario-info p {
+    font-size: 1rem;
+  }
+
+  .conta-actions {
+    flex-wrap: wrap;
+  }
+
+  .botaovoltar {
+    top: 20px;
+    left: 25px;
+  }
+
+  .logs-container {
+    padding: 1.2rem;
+  }
+
+  .logs-list li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .logs-list span {
+    min-width: 120px;
+  }
+}
+
+
+/* ---------- CELULARES ---------- */
+@media (max-width: 600px) {
+
+  .minha-conta-page {
+    padding: 75px 15px 25px;
+    align-items: flex-start;
+  }
+
+  .minha-conta-container {
+    width: 100%;
+    padding: 1.4rem;
+    border-radius: 12px;
+  }
+
+  .minha-conta-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .usuario-info {
+    margin: 1.2rem 0;
+  }
+
+  .usuario-info p {
+    font-size: 0.95rem;
+    word-break: break-word;
+  }
+
+  /* Botões ficam um embaixo do outro */
+  .conta-actions {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .conta-actions button {
+    width: 100%;
+    padding: 0.7rem 1rem;
+  }
+
+  /* Botão voltar */
+  .botaovoltar {
+    top: 15px;
+    left: 15px;
+  }
+
+  .botaovoltar button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  /* Histórico */
+  .logs-container {
+    margin-top: 2rem;
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .logs-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .logs-list {
+    max-height: 300px;
+  }
+
+  .logs-list li {
+    display: block;
+    padding: 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .logs-list span {
+    display: block;
+    min-width: unset;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+  }
+}
+
+
+/* ---------- CELULARES PEQUENOS ---------- */
+@media (max-width: 380px) {
+
+  .minha-conta-page {
+    padding: 70px 10px 20px;
+  }
+
+  .minha-conta-container {
+    padding: 1.1rem;
+  }
+
+  .minha-conta-container h1 {
+    font-size: 1.3rem;
+  }
+
+  .usuario-info p {
+    font-size: 0.9rem;
+  }
+
+  .logs-container {
+    padding: 0.8rem;
+  }
+
+  .logs-container h2 {
+    font-size: 1.1rem;
+  }
+
+  .logs-list li {
+    font-size: 0.8rem;
+  }
+}

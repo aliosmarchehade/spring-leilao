@@ -1,8 +1,9 @@
+
 package com.github.aliosmarchehade.leilao.controller;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,12 +26,19 @@ public class BidController {
     private BidService bidService;
 
     @PostMapping
-    public ResponseEntity<BidResponseDTO> criar(@RequestBody @Valid BidRequestDTO dto) {
+    public ResponseEntity<BidResponseDTO> criar(
+            @RequestBody @Valid BidRequestDTO dto) {
+
         return ResponseEntity.ok(bidService.criarLance(dto));
     }
 
     @GetMapping("/auction/{id}")
-    public ResponseEntity<List<BidResponseDTO>> listarPorLeilao(@PathVariable Long id) {
-        return ResponseEntity.ok(bidService.listarPorLeilao(id));
+    public ResponseEntity<Page<BidResponseDTO>> listarPorLeilao(
+            @PathVariable Long id,
+            Pageable pageable) {
+
+        return ResponseEntity.ok(
+            bidService.listarPorLeilao(id, pageable)
+        );
     }
 }

@@ -1,243 +1,363 @@
-/* === Container Geral === */
-.detalhes-container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 2rem 2.5rem;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    font-family: "Poppins", sans-serif;
-    color: #001E45;
-    animation: fadeIn 0.4s ease-in-out;
-}
-
-/* Suave animação ao carregar */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* === Botão de Voltar === */
-.detalhes-container button {
-    background: #001E45;
-    color: white;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-}
-
-.detalhes-container button:hover {
-    background: #003366;
-    transform: translateX(-3px);
-}
-
-/* === Título === */
-.detalhes-container h1 {
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin-bottom: 1.5rem;
-    color: #001E45;
-    border-left: 6px solid #001E45;
-    padding-left: 10px;
-}
-
-/* === Blocos de informação === */
-.detalhes-container p {
-    background: #f8f9fc;
-    padding: 12px 16px;
-    border-radius: 10px;
-    margin: 10px 0;
-    font-size: 1.05rem;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    line-height: 1.5;
-    border: 1px solid #e3e7ee;
-}
-
-.detalhes-container strong {
-    color: #001E45;
-    min-width: 160px;
-    font-weight: 700;
-}
-
-/* === Responsividade === */
-@media (max-width: 768px) {
-    .detalhes-container {
-        padding: 1.5rem;
-    }
-
-    .detalhes-container h1 {
-        font-size: 1.7rem;
-    }
-
-    .detalhes-container strong {
-        min-width: 120px;
-    }
-
-    .detalhes-container p {
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .detalhes-container {
-        padding: 1.2rem;
-    }
-
-    .detalhes-container h1 {
-        font-size: 1.4rem;
-    }
-
-    .detalhes-container p {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .detalhes-container strong {
-        min-width: unset;
-    }
-}
+/* =========================================
+   PÁGINA DE DETALHES DO LEILÃO
+========================================= */
 
 .detalhes-container {
-  max-width: 750px;
+  width: calc(100% - 40px);
+  max-width: 900px;
   margin: 40px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  font-family: "Poppins", sans-serif;
+  color: #001e45;
+  box-sizing: border-box;
 }
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.detalhes-container button {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.2s;
+}
+
+
+/* =========================================
+   BOTÃO VOLTAR
+========================================= */
 
 .voltar-btn {
-  padding: 10px 15px;
-  margin-bottom: 15px;
-  border: none;
-  background: #444;
+  background: #001e45;
   color: white;
-  border-radius: 6px;
-  cursor: pointer;
+  padding: 10px 18px;
+  margin-bottom: 20px;
 }
+
+.voltar-btn:hover {
+  background: #003366;
+}
+
+
+/* =========================================
+   IMAGEM
+========================================= */
 
 .detalhes-imagem {
   width: 100%;
-  height: 320px;
+  height: 350px;
+
   object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 20px;
+
+  border-radius: 12px;
+
+  margin-bottom: 25px;
+
+  display: block;
 }
+
+
+/* =========================================
+   TÍTULO
+========================================= */
 
 .detalhes-container h1 {
-  margin-bottom: 20px;
-  color: #333;
+  font-size: 2rem;
+  font-weight: 800;
+
+  margin-bottom: 25px;
+
+  color: #001e45;
+
+  word-break: break-word;
 }
+
+
+/* =========================================
+   INFORMAÇÕES
+========================================= */
 
 .detalhes-container p {
-  font-size: 1.1rem;
+  background: #f8f9fc;
+
+  padding: 12px 16px;
+
+  border-radius: 10px;
+
   margin: 10px 0;
+
+  font-size: 1rem;
+
+  line-height: 1.5;
+
+  border: 1px solid #e3e7ee;
+
+  word-break: break-word;
 }
 
-.detalhes-container {
-    max-width: 750px;
-    margin: 40px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+.detalhes-container strong {
+  color: #001e45;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   BOTÃO DAR LANCE
+========================================= */
+
+.botao-lance {
+  margin-top: 20px;
+
+  padding: 12px 25px;
+
+  background: #0077ff;
+
+  color: white;
+
+  font-size: 16px;
+}
+
+.botao-lance:hover {
+  background: #005fcc;
+}
+
+
+/* =========================================
+   LISTA DE LANCES
+========================================= */
+
+.detalhes-container h2 {
+  margin-top: 30px;
+  margin-bottom: 15px;
+
+  color: #001e45;
+}
+
+
+.lista-bids {
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+}
+
+
+.item-bid {
+  background: #f8f9fc;
+
+  border: 1px solid #e3e7ee;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  margin-bottom: 10px;
+
+  word-break: break-word;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  z-index: 9999;
+}
+
+
+.modal {
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 12px;
+
+  width: 100%;
+  max-width: 400px;
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+
+.input-lance {
+  width: 100%;
+
+  padding: 12px;
+
+  margin-top: 15px;
+
+  border: 1px solid #ccc;
+
+  border-radius: 6px;
+
+  box-sizing: border-box;
+
+  font-size: 16px;
+}
+
+
+.btn-confirmar {
+  margin-top: 15px;
+
+  padding: 12px;
+
+  width: 100%;
+
+  background: #198754;
+
+  color: white;
+}
+
+
+.btn-confirmar:hover {
+  background: #146c43;
+}
+
+
+.btn-cancelar {
+  margin-top: 10px;
+
+  padding: 12px;
+
+  width: 100%;
+
+  background: #6c757d;
+
+  color: white;
+}
+
+
+.btn-cancelar:hover {
+  background: #565e64;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .detalhes-container {
+    width: calc(100% - 30px);
+
+    margin: 25px auto;
+
+    padding: 22px;
   }
-  
-  .voltar-btn {
-    padding: 10px 15px;
-    margin-bottom: 15px;
-    border: none;
-    background: #444;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-  
+
+
   .detalhes-imagem {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    height: 280px;
   }
-  
+
+
   .detalhes-container h1 {
-    margin-bottom: 20px;
-    color: #333;
+    font-size: 1.7rem;
   }
-  
+
+
   .detalhes-container p {
-    font-size: 1.1rem;
-    margin: 10px 0;
+    font-size: 0.95rem;
   }
-  
-  .botao-lance {
-    margin-top: 20px;
-    padding: 12px 20px;
-    background-color: #0077ff;
-    border: none;
-    color: white;
-    font-size: 16px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  
-  .botao-lance:hover {
-    background-color: #005fcc;
-  }
-  
-  .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .modal {
-    background: white;
-    padding: 25px;
+
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 480px) {
+
+  .detalhes-container {
+    width: calc(100% - 20px);
+
+    margin: 10px auto;
+
+    padding: 16px;
+
     border-radius: 10px;
-    width: 350px;
-    text-align: center;
   }
-  
-  .input-lance {
+
+
+  .voltar-btn {
     width: 100%;
+
+    margin-bottom: 15px;
+  }
+
+
+  .detalhes-imagem {
+    height: 200px;
+
+    border-radius: 8px;
+  }
+
+
+  .detalhes-container h1 {
+    font-size: 1.4rem;
+
+    margin-bottom: 18px;
+  }
+
+
+  .detalhes-container h2 {
+    font-size: 1.3rem;
+  }
+
+
+  .detalhes-container p {
     padding: 10px;
-    margin-top: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+
+    font-size: 0.9rem;
   }
-  
-  .btn-confirmar {
-    margin-top: 15px;
-    padding: 12px;
+
+
+  .botao-lance {
     width: 100%;
-    background: green;
-    color: white;
-    border: none;
-    border-radius: 6px;
   }
-  
-  .btn-cancelar {
-    margin-top: 10px;
+
+
+  .modal-overlay {
     padding: 10px;
-    width: 100%;
-    background: gray;
-    color: white;
-    border: none;
-    border-radius: 6px;
   }
-  
+
+
+  .modal {
+    padding: 20px;
+
+    border-radius: 10px;
+  }
+
+}

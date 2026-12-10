@@ -1,10 +1,12 @@
+
 package com.github.aliosmarchehade.leilao.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
@@ -36,20 +38,21 @@ public class BidService {
 
     public BidResponseDTO criarLance(BidRequestDTO dto) {
 
-        // 🔐 Usuário logado
         Pessoa pessoa = autenticacaoService.getUsuarioLogado();
 
-        // 🎯 Buscar leilão
         Leilao leilao = leilaoService.buscarPorId(dto.getAuctionId());
 
-        // 🕒 Validar período
         LocalDateTime agora = LocalDateTime.now();
-        if (agora.isBefore(leilao.getStartDateTime()) || agora.isAfter(leilao.getEndDateTime())) {
-            throw new RuntimeException("Leilão não está ativo no momento.");
+
+        if (agora.isBefore(leilao.getStartDateTime())
+                || agora.isAfter(leilao.getEndDateTime())) {
+            throw new RuntimeException(
+                "Leilão não está ativo no momento."
+            );
         }
 
-        // 💰 Validar incremento mínimo
-        BigDecimal maiorLance = bidRepository.findByLeilaoIdOrderByValueBidDesc(leilao.getId())
+        BigDecimal maiorLance = bidRepository
+                .findByLeilaoIdOrderByValueBidDesc(leilao.getId(), null)
                 .stream()
                 .findFirst()
                 .map(Bid::getValueBid)
@@ -57,50 +60,49 @@ public class BidService {
 
         BigDecimal minimo = maiorLance.add(leilao.getIncrementValue());
 
-        if (dto.getValueBid().compareTo(minimo) < 0) {
+        if (dto.getValueBid() == null
+                || dto.getValueBid().compareTo(minimo) < 0) {
             throw new RuntimeException("O lance mínimo é: " + minimo);
         }
 
-        // 📝 Criar lance
         Bid bid = new Bid();
         bid.setLeilao(leilao);
-        bid.setPessoa(pessoa); // 🔥 garante que o JSON terá nome/email
+        bid.setPessoa(pessoa);
         bid.setValueBid(dto.getValueBid());
         bid.setDateTime(LocalDateTime.now());
 
         bidRepository.save(bid);
 
-        // Converter para DTO
         BidResponseDTO response = BidMapper.toDTO(bid);
 
-        // 🔥 Enviar via WebSocket (tempo real)
         messagingTemplate.convertAndSend(
             "/topic/auction/" + leilao.getId(),
             response
         );
-        
-        System.out.println("🔥 Enviando WS para /topic/auction/" + leilao.getId());
+
+        System.out.println(
+            "Enviando WS para /topic/auction/" + leilao.getId()
+        );
+
         System.out.println(response);
 
         logService.registrarAcao(
             pessoa.getId(),
-            "Usuário " + pessoa.getNome() +
-            " deu um lance de R$ " + bid.getValueBid() +
-            " no leilão " + leilao.getTitle()
+            "Usuário " + pessoa.getNome()
+            + " deu um lance de R$ " + bid.getValueBid()
+            + " no leilão " + leilao.getTitle()
         );
 
         return response;
-
-        
     }
 
-    
+    // LISTAGEM PAGINADA
+    public Page<BidResponseDTO> listarPorLeilao(
+            Long leilaoId, Pageable pageable) {
 
-    public List<BidResponseDTO> listarPorLeilao(Long leilaoId) {
-        List<Bid> bids = bidRepository.findByLeilaoIdOrderByValueBidDesc(leilaoId);
+        Page<Bid> bids = bidRepository
+                .findByLeilaoIdOrderByValueBidDesc(leilaoId, pageable);
 
-        return bids.stream()
-                .map(BidMapper::toDTO)
-                .toList();
+        return bids.map(BidMapper::toDTO);
     }
 }

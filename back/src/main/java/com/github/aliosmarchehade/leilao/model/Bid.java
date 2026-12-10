@@ -3,7 +3,6 @@ package com.github.aliosmarchehade.leilao.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import org.apache.catalina.User;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

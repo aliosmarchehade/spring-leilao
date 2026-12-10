@@ -34,35 +34,34 @@ export default function AppSidebar({ children }) {
     
     return (
         <div >
-            <Sidebar
-                showCloseIcon={false}
-                visible={true}
-                onHide={() => { }}
-                className='main-content'
-                modal={false}   
-                style={{
-                    width: collapsed ? '60px' : '15rem',
-                    transition: 'width 0.3s',
-                    zIndex: 1,
-                    pointerEvents: 'auto',
-                }}
-            >
-                <div className="content-sidebar">
-                    <div className="header-sidebar">
-                       
-                    </div>
+            <div
+    className="app-sidebar"
+    style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        height: "100vh",
+        width: collapsed ? "60px" : "15rem",
+        backgroundColor: "#2c0830",
+        transition: "width 0.3s",
+        zIndex: 1000,
+    }}
+>
+    <div className="content-sidebar">
 
-                    <div className="overflow-y-auto flex-1 menu-container">
-                        <Menu
-                            model={menuItems}
-                            className="w-full border-none bg-transparent"
-                            style={{ backgroundColor: 'transparent' }}
-                        />
-                    </div>
+        <div className="header-sidebar">
+        </div>
 
-                  
-                </div>
-            </Sidebar>
+        <div className="menu-container">
+            <Menu
+                model={menuItems}
+                className="w-full border-none bg-transparent"
+                style={{ backgroundColor: "transparent" }}
+            />
+        </div>
+
+    </div>
+</div>
             <div
                 className="main-content"
                 style={{
